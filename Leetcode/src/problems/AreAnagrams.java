@@ -1,32 +1,35 @@
 package problems;
 
-import java.util.Arrays;
+
+import java.util.HashMap;
 
 public class AreAnagrams {
     public static void main(String[] args) {
-        System.out.println(areAnagrams("listen", "silent"));
-        System.out.println(areAnagrams("java", "react"));
+        String first = "Listen";
+        String second = "silent";
+        System.out.println(isAnagram(first, second));
     }
 
-    public static boolean areAnagrams(String first, String second) {
-        first = first.toLowerCase();
-        second = second.toLowerCase();
-
-        if (first.length() != second.length()) {
+    public static boolean isAnagram(String first, String second) {
+        HashMap<Character, Integer> map = new HashMap<>();
+        if(first.length() != second.length()){
             return false;
         }
-
-        char[] letter1 = first.toCharArray();
-        Arrays.sort(letter1);
-        char[] letter2 = second.toCharArray();
-        Arrays.sort(letter2);
-        for (int i = 0; i < letter1.length; i++) {
-            for (int j = 0; j < letter2.length; j++) {
-                if (letter1[i] == letter2[j]) {
-                    return Arrays.equals(letter1, letter2);
-                }
+        for (Character c : first.toLowerCase().replace(" ","").toCharArray()) {
+            if (map.containsKey(c)) {//l=1
+                map.put(c, map.get(c) + 1);
+            } else {
+                map.put(c, 1);
             }
+
         }
-        return false;
+
+        for (Character ch : second.toLowerCase().replace(" ","").toCharArray()) {
+            if (!map.containsKey(ch) || map.get(ch) == 0) {
+                return false;
+            }
+            map.put(ch,map.get(ch)-1);
+        }
+        return true;
     }
 }
